@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aggregate Supply Policies — VCE Economics Unit 3&4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#182338;
+    --ink-soft:#374357;
+    --paper:#F6F3EC;
+    --paper-raised:#FFFFFF;
+    --rule:#DAD3C1;
+    --teal:#2F6F5E;
+    --teal-deep:#1F4E42;
+    --amber:#D98E2B;
+    --amber-soft:#F3DFB8;
+    --mono:'IBM Plex Mono', monospace;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:var(--teal-deep);}
+  img{max-width:100%; display:block;}
+
+  nav{position:sticky; top:0; z-index:50; background:var(--ink); color:#EFE9DA; padding:0 clamp(1rem,4vw,3rem);}
+  .nav-inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .nav-brand{font-family:var(--serif); font-weight:600; font-size:1.05rem; letter-spacing:.01em; color:#fff; text-decoration:none;}
+  .nav-brand span{color:var(--amber);}
+  .nav-links{display:flex; gap:1.6rem; list-style:none; margin:0; padding:0; font-family:var(--mono); font-size:.75rem; letter-spacing:.03em; text-transform:uppercase;}
+  .nav-links a{color:#C9C2AE; text-decoration:none; padding:.4rem 0; border-bottom:2px solid transparent; transition:.15s;}
+  .nav-links a:hover, .nav-links a.active{color:#fff; border-color:var(--amber);}
+  .nav-links .soon{opacity:.4; pointer-events:none;}
+  .nav-toggle{display:none; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;}
+  @media(max-width:900px){
+    .nav-links{position:fixed; inset:64px 0 auto 0; background:var(--ink); flex-direction:column; gap:0; padding:.5rem 1.5rem 1.5rem; transform:translateY(-110%); transition:transform .25s ease; box-shadow:0 10px 20px rgba(0,0,0,.2);}
+    .nav-links.open{transform:translateY(0);}
+    .nav-links a{padding:.85rem 0; border-bottom:1px solid #2b3750; width:100%;}
+    .nav-toggle{display:block;}
+  }
+
+  header.hero{position:relative; background:var(--ink); color:#EFE9DA; padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,4vw,3rem) clamp(3rem,6vw,5rem); overflow:hidden;}
+  header.hero::before{content:""; position:absolute; inset:0; background-image:linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(0deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size:56px 56px; mask-image:radial-gradient(circle at 30% 20%, black, transparent 75%);}
+  .hero-inner{max-width:1180px; margin:0 auto; position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center;}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+  .eyebrow{font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin-bottom:1.1rem;}
+  h1.title{font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,4.8vw,3.8rem); line-height:1.05; margin:0 0 1.1rem; letter-spacing:-.01em;}
+  h1.title em{font-style:italic; color:var(--amber); font-weight:500;}
+  .hero-lede{font-size:1.1rem; color:#C9C2AE; max-width:48ch; margin:0 0 2rem;}
+  .hero-cta{display:flex; gap:.9rem; flex-wrap:wrap;}
+  .btn{font-family:var(--mono); font-size:.8rem; letter-spacing:.03em; text-transform:uppercase; padding:.85rem 1.4rem; border-radius:2px; text-decoration:none; display:inline-block; transition:.15s; border:1px solid transparent;}
+  .btn-primary{background:var(--amber); color:var(--ink);}
+  .btn-primary:hover{background:#E9A44A;}
+  .btn-ghost{border-color:#4a5674; color:#EFE9DA;}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  .chart-wrap{position:relative;}
+  .chart-caption{font-family:var(--mono); font-size:.72rem; color:#8A93A8; text-align:center; margin-top:.6rem; letter-spacing:.03em;}
+  .chart-svg{width:100%; height:auto;}
+
+  main{max-width:1180px; margin:0 auto; padding:0 clamp(1.25rem,4vw,3rem);}
+  section.block{padding:clamp(3rem,7vw,5rem) 0; border-bottom:1px solid var(--rule);}
+  section.block:last-of-type{border-bottom:none;}
+  .kicker{font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--teal-deep); margin:0 0 .6rem; display:flex; align-items:center; gap:.6rem;}
+  .kicker::before{content:""; width:22px; height:2px; background:var(--amber); display:inline-block;}
+  h2{font-family:var(--serif); font-weight:600; font-size:clamp(1.8rem,3.2vw,2.4rem); margin:0 0 1.2rem; letter-spacing:-.01em;}
+  h3{font-family:var(--serif); font-weight:600; font-size:1.35rem; margin:2.2rem 0 .7rem;}
+  p{max-width:70ch;}
+  .lede{font-size:1.08rem; color:var(--ink-soft); max-width:64ch;}
+
+  .goal-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0;}
+  @media(max-width:900px){.goal-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.goal-grid{grid-template-columns:1fr;}}
+  .goal-card{background:var(--paper-raised); border:1px solid var(--rule); padding:1.2rem; border-radius:3px;}
+  .goal-card h4{font-family:var(--serif); font-size:1.05rem; margin:0 0 .4rem;}
+  .goal-card p{font-size:.88rem; color:var(--ink-soft); margin:0;}
+
+  .callout{border-left:3px solid var(--teal); background:#EFEADB; padding:1.1rem 1.4rem; margin:1.6rem 0; border-radius:0 3px 3px 0;}
+  .callout .tag{font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--teal-deep); margin-bottom:.35rem; display:block;}
+  .callout.activity{border-color:var(--amber); background:var(--amber-soft);}
+  .callout.activity .tag{color:#8a5a10;}
+  .callout ol, .callout ul{margin:.5rem 0 0; padding-left:1.2rem;}
+
+  .fact{background:var(--ink); color:#EFE9DA; border-radius:3px; padding:1.3rem 1.5rem; margin:1.6rem 0;}
+  .fact .tag{font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--amber); margin-bottom:.4rem; display:block;}
+  .fact p{color:#D6D0C0; margin:0; max-width:none;}
+
+  .policy-index{display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; margin:2rem 0 3rem; list-style:none; padding:0;}
+  @media(max-width:900px){.policy-index{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.policy-index{grid-template-columns:1fr;}}
+  .policy-index li a{display:block; background:var(--paper-raised); border:1px solid var(--rule); border-radius:3px; padding:.8rem 1rem; text-decoration:none; color:var(--ink); font-size:.85rem; font-weight:600; transition:.15s;}
+  .policy-index li a:hover{border-color:var(--teal); color:var(--teal-deep);}
+  .policy-index .n{font-family:var(--mono); color:var(--amber); margin-right:.4rem;}
+
+  .video-block{margin:1.8rem 0;}
+  .video-frame{position:relative; padding-top:56.25%; background:#000; border-radius:3px; overflow:hidden;}
+  .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .video-caption{font-family:var(--mono); font-size:.75rem; color:var(--ink-soft); margin-top:.6rem;}
+
+  table{width:100%; border-collapse:collapse; margin:1.6rem 0; font-size:.9rem;}
+  th,td{text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--rule); vertical-align:top;}
+  th{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--teal-deep);}
+
+  .stub{background:var(--paper-raised); border:1px dashed var(--rule); border-radius:4px; padding:2.5rem; text-align:center; margin:2rem 0;}
+  .stub .kicker{justify-content:center;}
+  .stub .kicker::before{display:none;}
+
+  footer{background:var(--ink); color:#8A93A8; padding:2.5rem clamp(1.25rem,4vw,3rem); font-family:var(--mono); font-size:.78rem;}
+  footer .footer-inner{max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;}
+  footer a{color:#C9C2AE;}
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important; animation:none !important;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#home">Econ 3<span>&</span>4</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Overview</a></li>
+      <li><a href="#why">Why AS Policies</a></li>
+      <li><a href="#toolkit">The Policy Toolkit</a></li>
+      <li><a href="#tradeoffs">Trade-offs</a></li>
+      <li><a href="#ad" class="soon">Aggregate Demand</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">VCE Economics &middot; Unit 3&amp;4 &middot; Aggregate Supply &amp; Demand</p>
+      <h1 class="title">Aggregate Supply <em>Policies</em></h1>
+      <p class="hero-lede">Government initiatives designed to cut the cost of production and improve supply conditions &mdash; so Australia's productive capacity and living standards rise over time, without the inflation that comes from spending our way there.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#toolkit">See the policy toolkit</a>
+        <a class="btn btn-ghost" href="#why">Why it matters</a>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg class="chart-svg" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="20" x2="50" y2="260" stroke="#4a5674" stroke-width="1.4"/>
+        <line x1="50" y1="260" x2="400" y2="260" stroke="#4a5674" stroke-width="1.4"/>
+        <text x="18" y="30" class="axislabel" fill="#8A93A8" font-family="IBM Plex Mono" font-size="10">P</text>
+        <text x="390" y="278" fill="#8A93A8" font-family="IBM Plex Mono" font-size="10">Real GDP</text>
+        <!-- AS1 -->
+        <path d="M110,250 C170,150 190,60 210,25" stroke="#5C688A" stroke-width="1.8" fill="none"/>
+        <text x="205" y="20" fill="#8A93A8" font-family="IBM Plex Mono" font-size="10">AS&#8321;</text>
+        <!-- AS2 shifted right -->
+        <path d="M170,250 C230,150 250,60 270,25" stroke="var(--amber)" stroke-width="2.2" fill="none"/>
+        <text x="272" y="20" fill="#D98E2B" font-family="IBM Plex Mono" font-size="10">AS&#8322;</text>
+        <!-- AD -->
+        <path d="M60,60 C150,110 280,190 380,240" stroke="#2F6F5E" stroke-width="1.8" fill="none"/>
+        <text x="345" y="255" fill="#5FA893" font-family="IBM Plex Mono" font-size="10">AD</text>
+        <!-- equilibrium points -->
+        <circle cx="163" cy="152" r="3.5" fill="#5C688A"/>
+        <circle cx="207" cy="128" r="3.5" fill="#D98E2B"/>
+        <line x1="163" y1="152" x2="163" y2="260" stroke="#4a5674" stroke-width="1" stroke-dasharray="2 2"/>
+        <line x1="207" y1="128" x2="207" y2="260" stroke="#D98E2B" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="150" y="272" fill="#8A93A8" font-family="IBM Plex Mono" font-size="9">Y&#8321;</text>
+        <text x="197" y="272" fill="#D98E2B" font-family="IBM Plex Mono" font-size="9">Y&#8322;</text>
+      </svg>
+      <p class="chart-caption">a successful AS policy shifts AS right &mdash; higher output (Y&#8321;&rarr;Y&#8322;) without a matching rise in the price level</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="block" id="why">
+    <p class="kicker">The basics</p>
+    <h2>What an aggregate supply policy actually does</h2>
+    <p class="lede">Aggregate supply (AS) refers to the total volume of goods and services businesses plan to produce at a given price level. AS policies are government initiatives that reduce production costs or improve supply conditions so Australia's productive capacity and living standards rise over time &mdash; and, separately, they can be used to reshape supply conditions to hit other specific targets, like accelerating the shift to renewable energy.</p>
+    <p>They work by improving either the <strong>quality</strong> or <strong>quantity</strong> of the factors of production &mdash; human capital (skills), physical capital (equipment, infrastructure) or natural capital (resources, environment). Get that right and average production costs fall, which makes Australian businesses more internationally competitive and lifts productivity &mdash; the volume of real GDP produced from a given quantity of labour and capital.</p>
+
+    <div class="goal-grid">
+      <div class="goal-card"><h4>Stronger growth</h4><p>More productive capacity means the economy can grow faster without overheating.</p></div>
+      <div class="goal-card"><h4>Full employment</h4><p>AS policies increase the derived demand for labour, lifting employment and pulling unemployment down.</p></div>
+      <div class="goal-card"><h4>Low inflation</h4><p>Because output rises without a matching cost increase, AS policies ease inflationary pressure &mdash; unlike most AD policies.</p></div>
+      <div class="goal-card"><h4>External stability</h4><p>Better international competitiveness improves the trade balance and reduces reliance on foreign debt.</p></div>
+    </div>
+
+    <p>AS policies matter most in three specific situations: <strong>stagflation</strong> (high inflation with weak growth, where boosting AD would only worsen inflation), <strong>capacity constraints</strong> (when the economy is producing flat-out and can't keep up with demand), and <strong>short-term supply shocks</strong> (like government support to producers after a natural disaster).</p>
+
+    <div class="video-block">
+      <div class="video-frame"><iframe src="https://www.youtube.com/embed/eWMFXxzLjpc" title="VCE Economics 3&4 - Aggregate Supply & Demand Part One" allowfullscreen></iframe></div>
+      <p class="video-caption">Video &middot; VCE Economics 3&amp;4 &mdash; Aggregate Supply &amp; Demand, Part One</p>
+    </div>
+  </section>
+
+  <section class="block" id="toolkit">
+    <p class="kicker">The toolkit</p>
+    <h2>Eight ways government shifts the AS curve right</h2>
+    <p class="lede">Jump to any policy area, or scroll through in order &mdash; roughly the order they show up in a typical Unit&nbsp;4 study design.</p>
+
+    <ul class="policy-index">
+      <li><a href="#education"><span class="n">01</span>Education &amp; training</a></li>
+      <li><a href="#rnd"><span class="n">02</span>R&amp;D &amp; innovation</a></li>
+      <li><a href="#infra"><span class="n">03</span>Infrastructure</a></li>
+      <li><a href="#industry"><span class="n">04</span>Industry policy</a></li>
+      <li><a href="#tax"><span class="n">05</span>Tax reform</a></li>
+      <li><a href="#immigration"><span class="n">06</span>Immigration</a></li>
+      <li><a href="#trade"><span class="n">07</span>Trade liberalisation</a></li>
+      <li><a href="#market"><span class="n">08</span>Market-based &amp; environmental</a></li>
+    </ul>
+
+    <h3 id="education">01 &middot; Education &amp; training</h3>
+    <p>The most direct route to improving human capital &mdash; a more skilled workforce is a more productive one, and productivity gains are what let businesses cut prices or lift quality without shrinking margins.</p>
+
+    <h3 id="rnd">02 &middot; Research &amp; development</h3>
+    <p>R&amp;D is how businesses innovate to meet consumer needs and stay competitive in a fast-moving global market. Given the pace of technological change, most businesses budget for R&amp;D annually, and the Australian government supports this with tax concessions (the R&amp;D Tax Incentive) designed to accelerate innovation and lift both productive capacity and AS.</p>
+
+    <h3 id="infra">03 &middot; Infrastructure spending</h3>
+    <p>Government directly controls a lot of AS through infrastructure &mdash; both by investing in public infrastructure itself (roads, ports, rail) and by incentivising private investment (toll roads and similar projects). Upgrading rail networks or expanding highways is meant to boost productivity, cut bottlenecks and expand AS.</p>
+
+    <h3 id="industry">04 &middot; Industry policy</h3>
+    <p>Governments also target the development of specific local industries directly, usually through the federal budget. Since 2024, Australia's flagship example has been the <strong>Future Made in Australia</strong> plan &mdash; roughly $22.7&ndash;23 billion committed over 10 years, largely through tax credits for critical minerals processing and renewable hydrogen production, aimed at building sovereign capability in the net-zero transition.</p>
+
+    <div class="fact">
+      <span class="tag">Fact check &mdash; Future Made in Australia</span>
+      <p>Unlike some other countries' industrial policies, Future Made in Australia doesn't rely on tariffs or import restrictions &mdash; it's built around subsidies and tax credits to attract private investment. It's also genuinely contested: critics warn that picking winners this way risks inefficiency and uneven regional benefit, which makes it a good one to weigh up on both sides in an exam response.</p>
+    </div>
+
+    <div class="video-block">
+      <div class="video-frame"><iframe src="https://www.youtube.com/embed/rJmTruTZbJw" title="Questions over government's Future Made in Australia plan - ABC 7.30" allowfullscreen></iframe></div>
+      <p class="video-caption">Video &middot; ABC 7.30 &mdash; "Questions over government's Future Made in Australia plan"</p>
+    </div>
+
+    <h3 id="tax">05 &middot; Tax reform</h3>
+    <p>Government manipulates the tax mix to lift incentives to invest and work. Company tax concessions, rebates and accelerated depreciation increase incentives for capital investment; personal income tax cuts increase incentives to work, upskill or start a business.</p>
+
+    <div class="fact">
+      <span class="tag">Fact check &mdash; current company tax rates</span>
+      <p>For 2025&ndash;26, Australia runs a two-tier system: a <strong>25%</strong> rate for "base rate entities" (aggregated turnover under $50 million and no more than 80% passive income &mdash; most small and medium trading businesses), and <strong>30%</strong> for everyone else. Businesses also face a genuine administrative compliance burden beyond the tax rate itself, which is its own drag on productive capacity.</p>
+    </div>
+
+    <table>
+      <tr><th>Entity type</th><th>2025&ndash;26 company tax rate</th></tr>
+      <tr><td>Base rate entity (turnover &lt;$50m, &le;80% passive income)</td><td>25%</td></tr>
+      <tr><td>All other companies</td><td>30%</td></tr>
+    </table>
+
+    <h3 id="immigration">06 &middot; Immigration</h3>
+    <p>Skilled immigration is a classic AS policy: it directly expands the labour supply, helps ease shortages in specific markets, and can improve productivity when migrants bring new skills or knowledge. It's also central to the <strong>"three Ps"</strong> the Intergenerational Report identifies as long-run growth drivers &mdash; Population, Participation and Productivity &mdash; and is one of the main tools government has to offset the effects of an ageing population on future AS.</p>
+
+    <div class="fact">
+      <span class="tag">Fact check &mdash; the 2025&ndash;26 migration program</span>
+      <p>Australia's permanent Migration Program for 2025&ndash;26 is set at <strong>185,000 places</strong>, unchanged from the year before. Of these, <strong>132,200 (71%)</strong> go to the Skill stream &mdash; employer-sponsored, regional, state-nominated and independent skilled visas &mdash; with regional and state-nominated visas making up half of that stream, reflecting a deliberate push to ease shortages outside the major cities.</p>
+    </div>
+
+    <div class="callout activity">
+      <span class="tag">Discuss</span>
+      Skilled and temporary work visas can ease capacity constraints and help contain wage growth for employers &mdash; but what's the trade-off for workers already in that labour market? Consider both sides before you answer.
+    </div>
+
+    <h3 id="trade">07 &middot; Trade liberalisation</h3>
+    <p>Trade liberalisation means phasing out restrictions or barriers to trade over time &mdash; the opposite of protectionism. Most Australian economists and policymakers treat protectionist policy as counter-productive in the long run, even though liberalisation creates real short-term costs (job losses and lower output in industries exposed to new competition).</p>
+    <p>The underlying logic is <strong>comparative advantage</strong>: a country should specialise in producing whatever it gives up the least to produce, relative to other countries &mdash; not necessarily whatever it's best at in absolute terms. Specialising and trading based on comparative advantage lifts AS and competitiveness for everyone involved, even though the transition itself can raise structural unemployment in the short term.</p>
+
+    <h3 id="market">08 &middot; Market-based &amp; environmental policies</h3>
+    <p>These policies use price signals &mdash; rather than direct regulation &mdash; to change producer and consumer behaviour. In Australia the leading example is the <strong>Safeguard Mechanism</strong>: a baseline-and-credit scheme that caps net emissions for Australia's largest industrial facilities (mining, manufacturing, electricity generation), with those baselines legislated to decline roughly 4.9% a year through to 2030.</p>
+
+    <div class="fact">
+      <span class="tag">Fact check &mdash; the Safeguard Mechanism</span>
+      <p>It applies to facilities emitting over 100,000 tonnes of CO&#8322;-e a year &mdash; 219 facilities in 2023&ndash;24, responsible for around 31% of Australia's total emissions. It's designed to help meet Australia's target of cutting emissions 43% below 2005 levels by 2030 and reaching net zero by 2050, with a formal government review of the scheme's settings scheduled for 2026&ndash;27.</p>
+    </div>
+
+    <p>Climate change itself is increasingly treated as an AS problem: more frequent severe weather events reduce the country's productive capacity and material living standards over time. Beyond the Safeguard Mechanism, Australia's main environmental AS tools are subsidy-based &mdash; schemes like the Emissions Reduction Fund, the Modern Manufacturing Fund, the Recycling Modernisation Fund and Future Made in Australia. As one lecturer's shorthand puts it: a carbon price is the stick, subsidies are the carrot &mdash; both aim at the same emissions-reduction goal from opposite directions.</p>
+
+    <div class="video-block">
+      <div class="video-frame"><iframe src="https://www.youtube.com/embed/2Z9USekKlpE" title="VCE Economics Unit 4 Outcome 2 - Aggregate Supply Policies and Macroeconomic Goals" allowfullscreen></iframe></div>
+      <p class="video-caption">Video &middot; VCE Economics Unit 4, Outcome 2 &mdash; Aggregate Supply Policies and Macroeconomic Goals</p>
+    </div>
+  </section>
+
+  <section class="block" id="tradeoffs">
+    <p class="kicker">Evaluate, don't just describe</p>
+    <h2>The short-term cost, long-term benefit trade-off</h2>
+    <p class="lede">Almost every AS policy follows the same pattern: real short-term pain (structural unemployment as industries adjust, upfront government spending, businesses absorbing transition costs) in exchange for a stronger, more competitive, lower-inflation economy over the long run. A strong exam response weighs both sides rather than just describing the policy.</p>
+
+    <div class="callout activity">
+      <span class="tag">Application exercise</span>
+      <ol>
+        <li>Explain how a reduction in company tax rates could influence Australia's productive capacity and AS in the long run.</li>
+        <li>Choose one AS policy above and outline both a short-term cost and a long-term benefit of implementing it.</li>
+        <li>Using the Future Made in Australia case study, argue both for and against industry policy as an effective AS tool.</li>
+        <li>Explain why AS policies are especially valuable during a period of stagflation, compared to AD policies.</li>
+        <li>Using the Safeguard Mechanism, explain how a market-based policy can pursue an environmental goal and an economic (AS) goal at the same time.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="ad">
+    <div class="stub">
+      <p class="kicker">Related unit</p>
+      <h2 style="margin-bottom:.4rem;">Aggregate Demand Policies</h2>
+      <p style="margin:0 auto; color:var(--ink-soft);">Fiscal and monetary policy &mdash; not yet built in this style. Ask for this page next.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>VCE Economics Unit 3&amp;4 &middot; Aggregate Supply Policies &middot; Content current as of August 2026</span>
+    <a href="mailto:p.boulos@cccc.vic.edu.au">p.boulos@cccc.vic.edu.au</a>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
